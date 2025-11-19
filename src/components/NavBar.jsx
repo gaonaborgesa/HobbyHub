@@ -8,7 +8,7 @@ function Navbar() {
         <div className="navbar-content">
           <Link to="/" className="navbar-logo">
             <span className="navbar-logo-icon">🎮</span>
-            <span className="navbar-logo-text">Smash Hub</span>
+            <span className="navbar-logo-text">Smash Bros Hub</span>
           </Link>
           <div className="navbar-links">
             <Link to="/" className="navbar-link">

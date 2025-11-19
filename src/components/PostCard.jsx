@@ -3,16 +3,9 @@ import charactersData from '../data/characters.json'
 import './PostCard.css'
 
 function PostCard({ post }) {
-  // Find character data from JSON
   const character = charactersData.find(
     char => char.name.toLowerCase() === post.character?.toLowerCase()
   )
-
-  // Format timestamp - just show the date
-  const formatDate = (timestamp) => {
-    const date = new Date(timestamp)
-    return date.toLocaleDateString() // Shows like "11/18/2025"
-  }
 
   return (
     <Link to={`/post/${post.id}`} className="post-card-link">
@@ -20,8 +13,8 @@ function PostCard({ post }) {
         <div className="post-content">
           {/* Character Icon */}
           {character && (
-            <img 
-              src={character.thumb} 
+            <img
+              src={character.thumb}
               alt={character.name}
               className="character-icon"
             />
@@ -29,7 +22,6 @@ function PostCard({ post }) {
 
           {/* Post Content */}
           <div className="post-info">
-            {/* Title & Post Type */}
             <div className="post-header">
               <h2 className="post-title">
                 {post.title}
@@ -50,7 +42,7 @@ function PostCard({ post }) {
 
             {/* Footer: Time & Upvotes */}
             <div className="post-footer">
-              <span>🕐 {formatDate(post.created_at)}</span>
+              <span>🕐 {new Date(post.created_at).toLocaleDateString()}</span>
               <span className="upvotes">
                 ⬆️ <span className="upvote-count">{post.upvotes}</span>
               </span>

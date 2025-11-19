@@ -7,11 +7,13 @@ import './PostDetail.css'
 function PostDetail() {
   const { id } = useParams()
   const [post, setPost] = useState(null)
-  const [loading, setLoading] = useState(true)
+  const [comments, setComments] = useState([]) // Array, not object
+  const [newComment, setNewComment] = useState('') // For the comment form
   const [upvoting, setUpvoting] = useState(false)
+  const [submittingComment, setSubmittingComment] = useState(false)
 
   useEffect(() => {
-    fetchPost()
+    fetchPost(), fetchComments()
   }, [id])
 
   async function fetchPost() {
@@ -26,15 +28,62 @@ function PostDetail() {
     } else {
       setPost(data)
     }
-    setLoading(false)
   }
+
+  async function fetchComments() {
+    const { data, error } = await supabase
+      .from('comments')
+      .select('*')
+      .eq('post_id', id)
+      .order('created_at', { ascending: false }) // Newest first
+
+    if (error) {
+      console.error('Error fetching comments:', error)
+    } else {
+      setComments(data || []) // Set to empty array if no data
+    }
+  }
+
+  // Add a new comment
+  async function handleCommentSubmit(e) {
+    e.preventDefault()
+
+    if (!newComment.trim()) {
+      alert('Please enter a comment!')
+      return
+    }
+
+    setSubmittingComment(true)
+
+    const { data, error } = await supabase
+      .from('comments')
+      .insert([
+        {
+          post_id: id,
+          comment_text: newComment
+        }
+      ])
+      .select()
+
+    if (error) {
+      console.error('Error adding comment:', error)
+      alert('Failed to add comment. Please try again.')
+    } else {
+      // Add new comment to the list
+      setComments([data[0], ...comments]) // Add to beginning
+      setNewComment('') // Clear the input
+    }
+
+    setSubmittingComment(false)
+  }
+
 
   // Upvote function
   async function handleUpvote() {
     if (upvoting) return // Prevent multiple clicks
-    
+
     setUpvoting(true)
-    
+
     // Update the database
     const { data, error } = await supabase
       .from('posts')
@@ -50,7 +99,7 @@ function PostDetail() {
       // Update the local state with new upvote count
       setPost(data)
     }
-    
+
     setUpvoting(false)
   }
 
@@ -58,15 +107,6 @@ function PostDetail() {
   const character = post ? charactersData.find(
     char => char.name.toLowerCase() === post.character?.toLowerCase()
   ) : null
-
-  if (loading) {
-    return (
-      <div className="loading-container">
-        <div className="loading-icon">⏳</div>
-        <p>Loading post...</p>
-      </div>
-    )
-  }
 
   if (!post) {
     return (
@@ -86,23 +126,23 @@ function PostDetail() {
       <Link to="/" className="back-link">
         ← Back to Home
       </Link>
-      
+
       <div className="post-card">
-        {/* Header Section */}
+
         <div className="post-header">
           <div className="post-header-content">
             {/* Character Icon */}
             {character && (
-              <img 
-                src={character.thumb} 
+              <img
+                src={character.thumb}
                 alt={character.name}
                 className="character-icon"
               />
             )}
-            
+
             <div className="post-info">
               <h1 className="post-title">{post.title}</h1>
-              
+
               <div className="post-meta">
                 {post.character && (
                   <span className="character-meta">
@@ -148,8 +188,8 @@ function PostDetail() {
           {post.image_url && (
             <div className="content-block">
               <h3 className="content-title">Image</h3>
-              <img 
-                src={post.image_url} 
+              <img
+                src={post.image_url}
                 alt="Post image"
                 className="post-image"
               />
@@ -157,11 +197,42 @@ function PostDetail() {
           )}
         </div>
 
-        {/* Comments Section Placeholder */}
+        {/* Comments Section */}
         <div className="comments-section">
-          <h3 className="comments-title">Comments</h3>
-          <div className="comments-placeholder">
-            💬 Comments section coming soon!
+          <h3 className="comments-title">Comments ({comments.length})</h3>
+          
+          <form onSubmit={handleCommentSubmit} className="comment-form">
+            <textarea
+              value={newComment}
+              onChange={(e) => setNewComment(e.target.value)}
+              placeholder="Add a comment..."
+              rows="3"
+              className="form-textarea"
+            />
+            <button
+              type="submit"
+              disabled={submittingComment}
+              className="submit-button"
+              style={{ marginTop: '12px' }}
+            >
+              {submittingComment ? 'Posting...' : 'Post Comment'}
+            </button>
+          </form>
+
+          {/* Comments List */}
+          <div className="comments-list">
+            {comments.length === 0 ? (
+              <p className="no-comments">No comments yet. Be the first to comment!</p>
+            ) : (
+              comments.map((comment) => (
+                <div key={comment.id} className="comment-item">
+                  <p className="comment-text">{comment.comment_text}</p>
+                  <span className="comment-date">
+                    {new Date(comment.created_at).toLocaleDateString()}
+                  </span>
+                </div>
+              ))
+            )}
           </div>
         </div>
       </div>
