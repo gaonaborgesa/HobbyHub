@@ -1,126 +1,39 @@
 .create-post-container {
-  max-width: 48rem;
-  margin: 0 auto;
-  padding: 32px 16px;
+    max-width: 48rem;
+    margin: 0 auto;
+    padding: 32px 16px;
 }
 
 .create-post-card {
-  background-color: #1f2937;
-  border-radius: 8px;
-  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
-  padding: 24px;
-  border: 1px solid #374151;
+    background-color: #1f2937;
+    border-radius: 8px;
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+    padding: 24px;
+    border: 1px solid #374151;
 }
 
 .create-post-title {
-  font-size: 1.875rem;
-  font-weight: bold;
-  color: white;
-  margin: 0 0 24px 0;
+    font-size: 1.875rem;
+    font-weight: bold;
+    color: white;
+    margin: 0 0 24px 0;
 }
 
 .create-post-form {
-  display: flex;
-  flex-direction: column;
-  gap: 20px;
-}
-
-.form-group {
-  display: flex;
-  flex-direction: column;
-}
-
-.form-label {
-  color: white;
-  font-weight: 600;
-  margin-bottom: 8px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
 }
 
 .required-asterisk {
-  color: #f87171;
-}
-
-.form-input {
-  width: 100%;
-  padding: 12px 16px;
-  background-color: #374151;
-  color: white;
-  border-radius: 6px;
-  border: none;
-  outline: none;
-  transition: box-shadow 0.2s;
-}
-
-.form-input:focus {
-  box-shadow: 0 0 0 2px #dc2626;
-}
-
-.form-input::placeholder {
-  color: #9ca3af;
-}
-
-.form-select {
-  width: 100%;
-  padding: 12px 16px;
-  background-color: #374151;
-  color: white;
-  border-radius: 6px;
-  border: none;
-  outline: none;
-  transition: box-shadow 0.2s;
-}
-
-.form-select:focus {
-  box-shadow: 0 0 0 2px #dc2626;
-}
-
-.form-select option {
-  background-color: #374151;
-  color: white;
-}
-
-.form-textarea {
-  width: 100%;
-  padding: 12px 16px;
-  background-color: #374151;
-  color: white;
-  border-radius: 6px;
-  border: none;
-  outline: none;
-  resize: none;
-  font-family: inherit;
-  transition: box-shadow 0.2s;
-}
-
-.form-textarea:focus {
-  box-shadow: 0 0 0 2px #dc2626;
-}
-
-.form-textarea::placeholder {
-  color: #9ca3af;
+    color: #f87171;
 }
 
 .submit-section {
-  padding-top: 16px;
-}
-
-.submit-button {
-  width: 100%;
-  background-color: #dc2626;
-  color: white;
-  font-weight: bold;
-  padding: 12px 24px;
-  border-radius: 6px;
-  border: none;
-  cursor: pointer;
-  transition: background-color 0.2s;
-}
-
-.submit-button:hover {
-  background-color: #b91c1c;
+    padding-top: 16px;
 }
 
 .submit-button:disabled {
-  background-color: #4b5563;
-  cursor: not-allowed;
+    background-color: #4b5563;
+    cursor: not-allowed;
 }

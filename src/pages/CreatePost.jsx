@@ -17,7 +17,7 @@ function CreatePost() {
 
   const handleSubmit = async (e) => {
     e.preventDefault()
-    
+
     if (!formData.title.trim()) {
       alert('Please add a title!')
       return
@@ -61,9 +61,8 @@ function CreatePost() {
     <div className="create-post-container">
       <div className="create-post-card">
         <h1 className="create-post-title">Create a New Post</h1>
-        
+
         <form onSubmit={handleSubmit} className="create-post-form">
-          {/* Title (Required) */}
           <div className="form-group">
             <label className="form-label">
               Title <span className="required-asterisk">*</span>
