@@ -15,7 +15,6 @@
 
 .post-card:hover {
     background-color: #242938;
-    transform: scale(1.01);
     border-color: #dc2626;
 }
 
