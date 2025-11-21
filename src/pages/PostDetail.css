@@ -86,7 +86,6 @@
     padding: 12px 24px;
     border-radius: 8px;
     border: none;
-    cursor: pointer;
     transition: background-color 0.2s;
 }
 
@@ -96,7 +95,6 @@
 
 .upvote-button:disabled {
     background-color: #4b5563;
-    cursor: not-allowed;
 }
 
 .upvote-icon {

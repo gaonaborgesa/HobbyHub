@@ -101,7 +101,6 @@ button {
   padding: 12px 24px;
   border-radius: 6px;
   border: none;
-  cursor: pointer;
   transition: background-color 0.2s;
 }
 
@@ -111,5 +110,4 @@ button {
 
 .submit-button:disabled {
   background-color: #4b5563;
-  cursor: not-allowed;
 }

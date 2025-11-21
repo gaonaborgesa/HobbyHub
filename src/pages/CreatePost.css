@@ -35,5 +35,4 @@
 
 .submit-button:disabled {
     background-color: #4b5563;
-    cursor: not-allowed;
 }
